@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Proyectos;
+use App\Models\Proyecto;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +23,7 @@ class ProyectosController extends Controller
      */
     public function create()
     {
-        //
+        return view("projects/new");
     }
 
     /**
@@ -31,7 +31,9 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Proyecto::create($request ->all());
+        return redirect('projects/')
+            ->with('success','Proyecto creado satisfactoriamente');
     }
 
     /**
