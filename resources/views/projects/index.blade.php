@@ -8,29 +8,17 @@
   </head>
   <body>
     <div class="container text-center">
+        
         <div class="row">
-            <div class="col">
-            1 of 3
-            </div>
-            <div class="col-6">
-                <h1>Hello, world!</h1>
-            </div>
-            <div class="col">
-            3 of 3
-            </div>
-        </div>
-        <div class="row">
-            <div class="col">
-            1 of 3
-            </div>
+            
             <div class="col-9">
                 <table class="table">
                 <thead>
                     <tr>
-                    <th scope="col">id</th>
-                    <th scope="col">Titulo</th>
-                    <th scope="col">descripcion</th>
-                    <th scope="col">fecha creacion</th>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Descripcion</th>
+                    <th scope="col">Fecha creacion</th>
                     </tr>
                 </thead>
                 <tbody>

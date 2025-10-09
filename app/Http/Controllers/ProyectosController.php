@@ -13,9 +13,8 @@ class ProyectosController extends Controller
      */
     public function index()
     {
-        $proyectos = DB::table('proyectos')->get();
-        return view('projects/index', ['proyectos' => $proyectos]);      
-          
+        $proyecto = DB::table('proyectos')->get();
+        return view('projects/index', ['proyectos' => $proyecto]);
     }
 
     /**
@@ -23,7 +22,7 @@ class ProyectosController extends Controller
      */
     public function create()
     {
-        return view("projects/new");
+        return view('projects/new');
     }
 
     /**
@@ -31,10 +30,10 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
-        Proyecto::create($request ->all());
+        Proyecto::create($request->all());
         return redirect('projects/')
-            ->with('success','Proyecto creado satisfactoriamente');
-    }
+            ->with('success', 'Proyecto creado exitosamente.');
+    }   
 
     /**
      * Display the specified resource.
@@ -47,24 +46,44 @@ class ProyectosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Proyecto $proyecto)
+    public function edit($id)
     {
-        //
+        $proyecto = Proyecto::find($id);
+        return view('projects/new2', compact('proyecto'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Proyecto $proyecto)
-    {
-        //
-    }
+  public function update(Request $request, $id)
+{
+    $request->validate([
+        'nombre' => 'required|max:255',
+        'descripcion' => 'required'
+    ]);
+
+    $proyecto= Proyecto::findOrFail($id);
+    $proyecto->update($request->all());
+
+    return redirect('projects/')
+        ->with('success', 'Proyecto actualizado exitosamente.');
+}
+
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Proyecto $proyecto)
+    public function destroy($id)
+{
+    $proyecto = Proyecto::findOrFail($id);
+    $proyecto->delete();
+    return redirect()->route('projects.index')
+        ->with('success', 'Proyecto eliminado exitosamente.');
+}
+
+    public function showDelete($id)
     {
-        //
+        $proyecto = Proyecto::findOrFail($id);
+        return view('projects.delete', compact('proyecto'));
     }
 }
